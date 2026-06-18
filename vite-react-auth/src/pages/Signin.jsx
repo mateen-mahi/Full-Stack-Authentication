@@ -48,13 +48,13 @@ const Signin = () => {
     setSuccessMsg("");
 
     try {
-      const res = await api.post("/login", {
+      const res = await api.post("/signin", {
         email: formData.email,
         password: formData.password,
       });
 
       setSuccessMsg(res.data?.message || "Login successful! Redirecting…");
-      setTimeout(() => navigate("/admin"), 1500);
+      setTimeout(() => navigate("/lectures"), 1500);
     } catch (err) {
       const msg =
         err.response?.data?.message ||
